@@ -7,6 +7,14 @@
       "destination": "/p/index.html"
     },
     {
+      "source": "/free-qr-code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/free-qr-code/:path*",
+      "destination": "/:path*"
+    },
+    {
       "source": "/smart-qr",
       "destination": "/index.html"
     },
