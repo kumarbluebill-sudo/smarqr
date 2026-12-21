@@ -2,6 +2,7 @@
 import { store, IS_DEMO, publicUrl } from './store.js';
 import { ICONS } from './icons.js';
 import { LINK_TYPES, THEMES, DEFAULT_BUSINESS, esc, uid, toast, fmtDate, daysAgo, ask } from './links.js';
+import { guideHtml } from './guide.js';
 import { renderQr, qrCanvas, downloadQr, downloadBlob, DEFAULT_DESIGN, DOT_STYLES, CORNER_STYLES, QR_PRESETS } from './qr.js';
 import { TEMPLATES, renderTemplate, templatePdf, a4SheetPdf } from './templates.js';
 
@@ -19,6 +20,7 @@ const SECTIONS = [
   ['print', 'Print designs', 'print'],
   ['stamp', 'Stamp card', 'stamp'],
   ['insights', 'Insights', 'chart'],
+  ['help', 'How to use', 'info'],
   ['settings', 'Help & settings', 'gear'],
 ];
 const CATEGORIES = ['Cafe / restaurant', 'Bakery / sweets', 'Hotel / resort', 'Homestay', 'Travel agency', 'Tour operator', 'Salon / spa', 'Gym / fitness', 'Clinic / pharmacy', 'Retail shop', 'Textiles / boutique', 'Grocery / supermarket', 'Electronics / mobile', 'Education / coaching', 'Services', 'Other'];
@@ -73,7 +75,7 @@ function route() {
   const sec = welcome ? 'page' : (SECTIONS.some((s) => s[0] === h) ? h : 'page');
   $$('#nav [data-go]').forEach((b) => b.setAttribute('aria-current', b.dataset.go === sec ? 'page' : 'false'));
   headerInfo();
-  ({ page: pageSection, qrs: qrSection, print: printSection, stamp: stampSection, insights: insightsSection, settings: settingsSection })[sec](welcome);
+  ({ page: pageSection, qrs: qrSection, print: printSection, stamp: stampSection, insights: insightsSection, help: helpSection, settings: settingsSection })[sec](welcome);
   main.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 
@@ -108,7 +110,7 @@ function pageSection(welcome) {
   <div class="page-head"><div><h1>My page</h1><p>Customers see this page after scanning your QR.</p></div>
     <button class="btn btn-gold" data-save disabled>Saved</button></div>
   <div class="with-preview"><div>
-    ${welcome ? `<div class="notice" style="margin-bottom:16px">${ICONS.sparkle}<div><b>Your page is ready!</b> Add your Google review link and Instagram below, press Save, then download your QR from <a href="#qrs">QR codes</a> or a print design from <a href="#print">Print designs</a>.</div></div>` : ''}
+    ${welcome ? `<div class="notice" style="margin-bottom:16px">${ICONS.sparkle}<div><b>Your page is ready!</b> Add your Google review link and Instagram below, press Save, then download your QR from <a href="#qrs">QR codes</a> or a print design from <a href="#print">Print designs</a>. New here? <a href="#help">How to use</a> walks you through every step.</div></div>` : ''}
     <section class="card"><div class="card-title"><h3>Business details</h3></div>
       <div class="field"><label class="lbl">Logo</label><div class="logo-drop">
         <div class="logo-prev" id="logoPrev">${p.logo ? '' : 'No logo'}</div>
@@ -500,6 +502,12 @@ async function insightsSection() {
   });
 }
 
+// ---------------------------------------------------------------- HOW TO USE
+function helpSection() {
+  main.innerHTML = `<div class="page-head"><div><h1>How to use MK Smart QR</h1><p>Start to finish in 8 short steps. Each step shows where to find it.</p></div>
+    <a class="btn btn-ghost" href="help.html" target="_blank" rel="noopener">Open as a page</a></div>${guideHtml({ inApp: true })}`;
+}
+
 // ---------------------------------------------------------------- HELP & SETTINGS
 function settingsSection() {
   const url = qrs[0] ? publicUrl(qrs[0].code) : '';
@@ -507,6 +515,7 @@ function settingsSection() {
     <section class="card"><div class="card-title"><h3>Your page link</h3></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input" readonly value="${esc(url)}" style="flex:1;min-width:220px" aria-label="Page link"><button class="btn btn-navy" id="cp">${ICONS.copy}Copy</button></div>
       <p class="hint" style="margin-top:8px">Share it on WhatsApp status, Instagram bio or Google Business Profile too.</p></section>
+    <div class="notice" style="margin-bottom:16px">${ICONS.info}<div>New here? Read <a href="#help">How to use</a> for a step by step guide from registration to printing.</div></div>
     <section class="card"><div class="card-title"><h3>How to get your Google review link</h3></div>
       <ol style="margin:0;padding-left:20px;line-height:1.8;color:#2d3757">
         <li>Open <b>Google Maps</b> or search your business name on Google while logged in as the owner.</li>

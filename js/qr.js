@@ -31,7 +31,9 @@ export function qrOptions(url, design = {}, logo = '', size = 600) {
     width: size, height: size, type: 'canvas', data: url, margin: Math.round(size * 0.035),
     qrOptions: { errorCorrectionLevel: useLogo ? 'H' : 'Q' },
     image: useLogo ? logo : undefined,
-    imageOptions: { crossOrigin: 'anonymous', margin: Math.round(size * 0.012), imageSize: 0.32, hideBackgroundDots: true },
+    // The logo is already a data: URL, so it needs no re-fetch. Re-fetching it (the library default)
+    // is blocked by the site's Content-Security-Policy connect-src and leaves the QR blank.
+    imageOptions: { crossOrigin: 'anonymous', margin: Math.round(size * 0.012), imageSize: 0.32, hideBackgroundDots: true, saveAsBlob: !/^data:/.test(logo || '') },
     dotsOptions: { type: d.dots, ...fill(d.fg, d.fg2) },
     cornersSquareOptions: { type: d.corners, ...fill(d.corner || d.fg, d.corner ? '' : d.fg2) },
     cornersDotOptions: { type: d.cornerDots, ...fill(d.corner || d.fg, d.corner ? '' : d.fg2) },
