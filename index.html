@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MK Smart QR – Free Review & Social Media QR Code Maker | MK Solutions</title>
+  <meta name="claude:search" content="MK Smart QR is a free web app where a business builds its own QR landing page with Google review, Instagram, WhatsApp, directions and UPI buttons. Owners style the QR code, download print-ready table tents, standees, stickers and posters, run a digital stamp loyalty card and see scan insights. Navy and gold design, like a link-in-bio and loyalty card tool.">
+  <meta name="description" content="MK Smart QR is a free tool for shops, cafes, hotels and travel businesses. One QR opens your own page with Google review, Instagram, WhatsApp, directions and a digital stamp card. Print ready designs included.">
+  <meta name="theme-color" content="#061e49">
+  <meta property="og:title" content="MK Smart QR – Free Review & Social Media QR Code Maker">
+  <link rel="canonical" href="https://www.mksolutionsind.com/smart-qr/index.html">
+  <meta property="og:url" content="https://www.mksolutionsind.com/smart-qr/index.html">
+  <meta property="og:image" content="https://www.mksolutionsind.com/opengraph-image">
+  <meta name="keywords" content="free review QR code, Google review QR code generator, social media QR code, Instagram QR code, WhatsApp QR code, dynamic QR code free, digital stamp card, loyalty card QR, QR code for shop India">
+  <meta property="og:description" content="One scan opens your shop's page: Google review, Instagram, WhatsApp, directions and a stamp card. 100% free.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div class="split">
+    <section class="hero" aria-label="About MK Smart QR">
+      <a class="brand" href="./" aria-label="MK Smart QR home"><span class="brand-mark" id="mark"></span><span class="brand-name">MK <span>Smart QR</span></span></a>
+      <div>
+        <h1>One scan for reviews,<br>followers and <span class="grad-text">regulars</span></h1>
+      </div>
+      <p class="lead">A free tool for shops, cafes, hotels and travel businesses. Make your own page with Google review, Instagram, WhatsApp and directions, print a beautiful QR, and turn first-time visitors into regular customers.</p>
+      <ul class="feat-grid" id="feats"></ul>
+      <div class="hero-shots" id="shots" aria-hidden="true"></div>
+    </section>
+
+    <section class="auth-side">
+      <div class="auth-wrap">
+        <span class="free-pill">100% free for every business</span>
+        <div class="glow-card">
+          <h2 id="authTitle">Welcome to MK Smart QR</h2>
+          <p class="auth-sub" id="authSub">Log in to manage your QR page.</p>
+          <div id="demoNote" class="demo-note hidden">Demo mode: your data is saved only in this browser. Nothing is sent anywhere.</div>
+          <div class="pill-tabs" role="tablist">
+            <button role="tab" id="tLogin" aria-selected="true" aria-controls="authForm">Log in</button>
+            <button role="tab" id="tReg" aria-selected="false" aria-controls="authForm">Register free</button>
+          </div>
+          <form id="authForm" novalidate>
+            <div class="field hidden" id="fBiz"><label for="biz">Business name <span class="req">*</span></label><input class="input" id="biz" maxlength="80" autocomplete="organization" placeholder="e.g. Chai Corner, Ooty"></div>
+            <div class="field"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" type="email" autocomplete="email" required></div>
+            <div class="field" id="fPw"><label for="pw">Password <span class="req">*</span></label><input class="input" id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
+            <p class="hint" id="formMsg" role="alert" style="min-height:18px;margin:0 0 10px"></p>
+            <button class="btn btn-gold btn-block" id="submit" type="submit">Log in</button>
+            <p style="margin:14px 0 0"><button class="link-btn" type="button" id="forgot">Forgot password?</button></p>
+          </form>
+        </div>
+      </div>
+      <p class="foot">© <a href="https://www.mksolutionsind.com/utilities" style="color:inherit">MK Solutions · more free tools</a> · <span id="ver"></span></p>
+    </section>
+  </div>
+  <script src="vendor/supabase.js"></script>
+  <script src="vendor/qr-code-styling.js"></script>
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>

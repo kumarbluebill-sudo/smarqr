@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | MK Smart QR</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061e49">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="app.html" aria-label="MK Smart QR"><span class="brand-mark" id="mark"></span><span class="brand-name">MK <span>Smart QR</span></span></a>
+    <span class="spacer"></span>
+    <span class="biz" id="bizName"></span>
+    <a class="btn btn-ghost btn-sm" id="viewPage" target="_blank" rel="noopener"><span id="icoEye"></span><span class="t">View my page</span></a>
+    <button class="btn btn-ghost btn-sm" id="logout" type="button"><span id="icoOut"></span><span class="t">Log out</span></button>
+  </header>
+  <div class="shell">
+    <nav class="sidenav" aria-label="Sections" id="nav"></nav>
+    <main class="main" id="main" tabindex="-1">
+      <div class="empty"><p>Loading…</p></div>
+    </main>
+  </div>
+  <script src="vendor/supabase.js"></script>
+  <script src="vendor/qr-code-styling.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
