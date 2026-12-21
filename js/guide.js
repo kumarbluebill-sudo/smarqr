@@ -24,8 +24,8 @@ const STEPS = [
   },
   {
     id: 'print', title: 'Print ready designs', where: 'Print designs', go: 'print',
-    text: 'Choose a design (table tent, review card, standee, poster, sticker, visiting card or stamp card), pick which QR to use, then download <b>PNG</b> or <b>PDF</b>. <b>A4 sheet</b> fits several copies on one page for the print shop.',
-    tips: ['Colours and logo come from My page.', 'Print on thick paper or get it laminated for tables.'],
+    text: 'Choose a design (ticket table tent, speech bubble review card, phone standee, kraft stamp card, bold poster, starburst sticker or visiting card), pick which QR to use, then download <b>PNG</b> or <b>PDF</b>. <b>A4 sheet</b> fits several copies on one page for the print shop.',
+    tips: ['Colours and logo come from My page. Add an offer on My page and it shows on the ticket and the poster, so people have a reason to scan.', 'Print on thick paper or get it laminated for tables.'],
   },
   {
     id: 'stamp', title: 'Run a stamp card (optional)', where: 'Stamp card', go: 'stamp',

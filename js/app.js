@@ -320,7 +320,7 @@ function tplData(t) {
     name: b.name, tagline: p.tagline, logo: p.logo, phone: p.phone, address: p.address,
     primary: printState.custom ? printState.primary : b.theme.primary, accent: printState.custom ? printState.accent : b.theme.accent,
     head: printState.head[t.id] ?? t.head, sub: printState.sub[t.id] ?? t.sub,
-    links: (b.links || []).filter((l) => l.on && l.value), stampTotal: +b.stamp.total || 8, reward: b.stamp.reward, credit: printState.credit,
+    links: (b.links || []).filter((l) => l.on && l.value), stampTotal: +b.stamp.total || 8, reward: b.stamp.reward, offer: (b.profile.offer || '').trim(), credit: printState.credit,
   };
 }
 
@@ -329,7 +329,7 @@ async function printSection() {
   if (!printState.primary) { printState.primary = biz.theme.primary; printState.accent = biz.theme.accent; }
   const t = TEMPLATES.find((x) => x.id === printState.tpl);
   main.innerHTML = `
-  <div class="page-head"><div><h1>Print designs</h1><p>Ready to print at any print shop. Colours and logo come from My page.</p></div></div>
+  <div class="page-head"><div><h1>Print designs</h1><p>Each design gives people a reason to scan. Colours, logo, offer and stamp reward come from My page and Stamp card.</p></div></div>
   ${dirty ? `<div class="notice warn" style="margin-bottom:14px">${ICONS.info}<div>You have unsaved changes on My page. Save them to see them here.</div></div>` : ''}
   <div class="tpl-layout"><div>
     <div class="card"><p class="lbl" style="margin:0 0 10px">Choose a design</p><div class="tpl-thumbs" id="thumbs">${TEMPLATES.map((x) => `<button type="button" class="tpl-thumb" data-t="${x.id}" aria-pressed="${x.id === printState.tpl}"><canvas width="1" height="1"></canvas>${esc(x.name)}<br><span style="font-weight:500">${x.note}</span></button>`).join('')}</div></div>
