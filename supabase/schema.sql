@@ -1,7 +1,9 @@
 -- MK Smart QR – Supabase schema (free tier friendly)
 -- Run once in Supabase → SQL editor. Safe to re-run (uses IF NOT EXISTS / OR REPLACE).
 
-create extension if not exists pgcrypto;
+-- On Supabase, pgcrypto lives in the "extensions" schema.
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ============ Tables ============
 create table if not exists public.businesses (
@@ -100,7 +102,7 @@ create policy card_owner_delete on public.stamp_cards for delete to authenticate
 revoke all on public.stamp_secrets from anon, authenticated;
 revoke all on public.pin_fails from anon, authenticated;
 
-create or replace function public.touch_updated() returns trigger language plpgsql as $$
+create or replace function public.touch_updated() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at = now(); return new; end $$;
 drop trigger if exists biz_touch on public.businesses;
 create trigger biz_touch before update on public.businesses for each row execute function public.touch_updated();
@@ -151,7 +153,7 @@ begin
   end if;
   select pin_hash into v_hash from public.stamp_secrets where business_id = p_business;
   if v_hash is null then return 'no_pin'; end if;
-  if crypt(coalesce(p_pin,''), v_hash) <> v_hash then
+  if extensions.crypt(coalesce(p_pin,''), v_hash) <> v_hash then
     insert into public.pin_fails(business_id) values (p_business);
     return 'bad_pin';
   end if;
@@ -212,7 +214,7 @@ begin
   if p_pin !~ '^[0-9]{4,6}$' then return jsonb_build_object('ok', false, 'error', 'PIN must be 4 to 6 digits'); end if;
   select id into v_id from public.businesses where owner_id = auth.uid();
   if v_id is null then return jsonb_build_object('ok', false, 'error', 'no_business'); end if;
-  insert into public.stamp_secrets(business_id, pin_hash) values (v_id, crypt(p_pin, gen_salt('bf')))
+  insert into public.stamp_secrets(business_id, pin_hash) values (v_id, extensions.crypt(p_pin, extensions.gen_salt('bf')))
   on conflict (business_id) do update set pin_hash = excluded.pin_hash;
   update public.businesses set stamp = jsonb_set(stamp, '{has_pin}', 'true'::jsonb) where id = v_id;
   delete from public.pin_fails where business_id = v_id;
