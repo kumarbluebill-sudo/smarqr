@@ -59,6 +59,22 @@ const demo = {
     });
   },
   async signOut() { mutate((d) => { d.session = null; }); },
+  async adminOverview() {
+    const d = db(); if (!d.session) throw new Error('not_admin');
+    const now = Date.now(); const ago = (t, days) => now - new Date(t).getTime() < days * DAY;
+    const scans = d.events.filter((e) => e.kind === 'scan');
+    return {
+      totals: { users: d.users.length, businesses: d.businesses.length, qr_codes: d.qrs.length, scans_7d: scans.filter((e) => ago(e.created_at, 7)).length, scans_30d: scans.filter((e) => ago(e.created_at, 30)).length, clicks_30d: d.events.filter((e) => e.kind === 'click' && ago(e.created_at, 30)).length, scans_all: scans.length, stamp_cards: d.cards.length },
+      businesses: d.businesses.map((b) => {
+        const ev = scans.filter((e) => e.business_id === b.id); const qs = d.qrs.filter((q) => q.business_id === b.id);
+        return { id: b.id, name: b.name, email: (d.users.find((u) => u.id === b.owner_id) || {}).email, created_at: b.created_at, category: b.profile?.category, phone: b.profile?.phone, has_logo: !!b.profile?.logo,
+          links_on: (b.links || []).filter((l) => l.on !== false && l.value).length, has_google: (b.links || []).some((l) => l.type === 'google_review' && l.value), stamp_on: !!b.stamp?.enabled,
+          qr_count: qs.length, first_code: qs[0]?.code, scans_30d: ev.filter((e) => ago(e.created_at, 30)).length, scans_all: ev.length,
+          clicks_30d: d.events.filter((e) => e.business_id === b.id && e.kind === 'click' && ago(e.created_at, 30)).length, last_scan: ev.map((e) => e.created_at).sort().pop() || null, stamp_cards: d.cards.filter((c) => c.business_id === b.id).length };
+      }),
+      users_without_business: d.users.filter((u) => !d.businesses.some((b) => b.owner_id === u.id)).map((u) => ({ email: u.email, created_at: u.created_at, confirmed: true })),
+    };
+  },
   async resetPassword() { throw new Error('Password reset works once the app is live. In demo mode, register again with a new email.'); },
 
   async myBusiness() { const d = db(); return d.businesses.find((b) => b.owner_id === d.session) || null; },
@@ -200,6 +216,8 @@ const live = {
   },
   async signIn(email, password) { const data = must(await client().auth.signInWithPassword({ email: email.trim(), password })); return { id: data.user.id, email: data.user.email }; },
   async signOut() { await client().auth.signOut(); },
+  // Admin data comes from a server function that checks the admins table; non-admins get an error.
+  async adminOverview() { return rpc('admin_overview'); },
   async resetPassword(email) { must(await client().auth.resetPasswordForEmail(email.trim(), { redirectTo: appUrl('index.html#reset') })); },
   async updatePassword(pw) { must(await client().auth.updateUser({ password: pw })); },
 

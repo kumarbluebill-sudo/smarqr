@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | MK Smart QR</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#061e49">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="MK Smart QR home"><span class="brand-mark" id="mark"></span><span class="brand-name">MK <span>Smart QR</span></span></a>
+    <span class="chip chip-amber" style="margin-left:10px">Admin</span>
+    <span class="spacer"></span>
+    <span class="biz" id="who"></span>
+    <button class="btn btn-ghost btn-sm hidden" id="logout" type="button">Log out</button>
+  </header>
+  <main class="admin-main" id="main">
+    <div class="empty"><p>Loading…</p></div>
+  </main>
+  <script src="vendor/supabase.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

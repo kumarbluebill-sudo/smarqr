@@ -232,3 +232,22 @@ grant execute on function public.set_stamp_pin(text) to authenticated;
 -- Optional housekeeping (run monthly, or schedule with pg_cron): keep 13 months of events.
 -- delete from public.events where created_at < now() - interval '13 months';
 -- delete from public.pin_fails where created_at < now() - interval '1 day';
+
+-- ============ Admin (MK Solutions owners) ============
+-- Admins are listed by auth user id, never by email, so signing up with an admin email gives nothing.
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  added_at timestamptz not null default now()
+);
+alter table public.admins enable row level security; -- no policies: browsers cannot read or change it
+
+create or replace function public.is_admin()
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+
+-- admin_overview(): totals, every business with scans and setup, and accounts without a business.
+-- Raises not_admin for anyone not in public.admins. Full body is in the migration "smart_qr_admin".
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+-- Add an admin (run in the SQL editor): insert into public.admins (user_id) select id from auth.users where email = '...';
