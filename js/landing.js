@@ -48,7 +48,7 @@ function setMode(m) {
   $('pw').autocomplete = m === 'register' ? 'new-password' : 'current-password';
   $('submit').textContent = { login: 'Log in', register: 'Create free account', forgot: 'Send reset link', newpw: 'Save new password' }[m];
   $('authTitle').textContent = { login: 'Welcome to MK Smart QR', register: 'Create your free account', forgot: 'Reset your password', newpw: 'Set a new password' }[m];
-  $('authSub').textContent = { login: 'Log in to manage your QR page.', register: 'Takes 1 minute. No card, no fees.', forgot: 'We will email you a reset link.', newpw: 'Choose a password with at least 6 characters.' }[m];
+  $('authSub').textContent = { login: 'Log in to manage your QR page.', register: 'Takes 1 minute. No card, no fees.', forgot: 'We will email you a reset link.', newpw: 'Choose a password with at least 8 characters.' }[m];
   $('forgot').textContent = m === 'login' ? 'Forgot password?' : 'Back to log in';
   $('formMsg').textContent = '';
 }
@@ -62,7 +62,8 @@ $('authForm').addEventListener('submit', async (e) => {
   const email = $('email').value.trim(), pw = $('pw').value, biz = $('biz').value.trim();
   msg.style.color = '';
   if (mode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please enter a valid email.'; return; }
-  if (mode !== 'forgot' && pw.length < 6) { msg.textContent = 'Password needs at least 6 characters.'; return; }
+  const minPw = mode === 'login' ? 6 : 8; // older accounts may still have 6
+  if (mode !== 'forgot' && pw.length < minPw) { msg.textContent = `Password needs at least ${minPw} characters.`; return; }
   if (mode === 'register' && !biz) { msg.textContent = 'Please enter your business name.'; return; }
   btn.disabled = true; msg.textContent = '';
   try {

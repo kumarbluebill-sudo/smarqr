@@ -54,6 +54,9 @@ export const linkLabel = (link) => clean(link.label) || (LINK_TYPES[link.type] |
 // Allow only safe URL schemes on the public page.
 export const safeHref = (u) => (/^(https?:|tel:|mailto:|upi:)/i.test(u) ? u : '#');
 
+// Only an uploaded picture may be a logo. Anything else could break out of the page's style attribute.
+export const safeLogo = (v) => (/^data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(String(v || '')) ? v : '');
+
 // ---------- small shared helpers ----------
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

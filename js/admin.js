@@ -79,7 +79,8 @@ function render() {
   $('#ref').onclick = async () => { try { data = await store.adminOverview(); render(); toast('Updated'); } catch (e) { toast(e.message, true); } };
   $('#csv').onclick = () => {
     const head = ['Business', 'Owner email', 'Category', 'Phone', 'Joined', 'QR codes', 'Scans 30d', 'All scans', 'Taps 30d', 'Last scan', 'Google review link', 'Stamp card', 'Page link'];
-    const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    // A leading quote stops Excel from running text a user typed (like =HYPERLINK...) as a formula.
+    const cell = (v) => { const s = String(v ?? ''); return `"${/^[=+\-@\t\r]/.test(s) && !/^\+?[\d\s()-]+$/.test(s) ? "'" : ''}${s.replace(/"/g, '""')}"`; };
     const lines = [head.map(cell).join(',')].concat(data.businesses.map((b) => [b.name, b.email, b.category, b.phone, fmtDate(b.created_at), b.qr_count, b.scans_30d, b.scans_all, b.clicks_30d, b.last_scan ? fmtDate(b.last_scan) : '', b.has_google ? 'yes' : 'no', b.stamp_on ? 'on' : 'off', b.first_code ? publicUrl(b.first_code) : ''].map(cell).join(',')));
     downloadBlob(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv' }), 'smart-qr-businesses.csv');
   };

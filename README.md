@@ -14,6 +14,8 @@ Customers open the page at `/q/CODE`. On the main website it is served at
 | `js/store.js` | Data layer: Supabase (live) or browser-only demo mode |
 | `js/templates.js`, `js/qr.js` | 7 print designs (PNG 300 DPI, PDF, A4 sheet) and QR styles |
 | `supabase/schema.sql` | Tables, row-level security and public functions |
+| `js/guard.js` | Domain lock: a copy on another website sends visitors to the real tool and alerts the team |
+| `supabase/harden.sql` | Run once after schema.sql: database domain lock, PIN guessing and fake-scan limits |
 | `vendor/` | qr-code-styling, jsPDF, supabase-js (MIT) |
 
 No build step: plain HTML, CSS and JavaScript modules. Deploy the repo root as a static site on Vercel
