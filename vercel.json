@@ -102,5 +102,52 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/README.md",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/LICENSE",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/supabase/:path*",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/free-qr-code/README.md",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/free-qr-code/LICENSE",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/free-qr-code/supabase/:path*",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/smart-qr/README.md",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/smart-qr/LICENSE",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    },
+    {
+      "source": "/smart-qr/supabase/:path*",
+      "destination": "https://www.mksolutionsind.com/free-qr-code",
+      "permanent": false
+    }
   ]
 }

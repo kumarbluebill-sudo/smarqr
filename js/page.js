@@ -1,7 +1,7 @@
 // Public page: opened by scanning a QR code (p/?CODE). Also used as the live preview inside the app.
 import { store, IS_DEMO, appUrl } from './store.js';
 import { ICONS } from './icons.js';
-import { LINK_TYPES, linkUrl, linkLabel, safeHref, esc, visitorId, toast } from './links.js';
+import { LINK_TYPES, linkUrl, linkLabel, safeHref, safeLogo, esc, visitorId, toast } from './links.js';
 import { onColor } from './templates.js';
 
 const root = document.getElementById('root');
@@ -37,7 +37,7 @@ function applyTheme(b) {
 }
 
 function render() {
-  const b = page.business; const pr = b.profile || {};
+  const b = page.business; const pr = { ...b.profile, logo: safeLogo(b.profile?.logo) };
   applyTheme(b);
   const links = (b.links || []).filter((l) => l.on && String(l.value || '').trim());
   const review = links.find((l) => l.type === 'google_review');
