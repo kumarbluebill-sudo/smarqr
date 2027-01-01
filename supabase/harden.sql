@@ -9,7 +9,7 @@ declare o text := coalesce(nullif(current_setting('request.headers', true), ''):
 begin
   if o = ''
      or o ~ '^https://([a-z0-9-]+\.)*mksolutionsind\.com$'
-     or o ~ '^https://(mk-smart-qr|freeinmak(-bytb)?)(-[a-z0-9-]+-mtb11)?\.vercel\.app$'
+     or o ~ '^https://(mk-smart-qr|smarqr|freeinmak(-bytb)?)((-[a-z0-9-]+)?-mtb11)?\.vercel\.app$'
      or o ~ '^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$' then return; end if;
   raise exception 'This tool works only on www.mksolutionsind.com' using errcode = '42501';
 end $$;
